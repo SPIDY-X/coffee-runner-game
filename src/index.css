@@ -1,0 +1,153 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 30 25% 12%;
+    --foreground: 35 30% 90%;
+
+    --card: 30 20% 18%;
+    --card-foreground: 35 30% 90%;
+
+    --popover: 30 20% 15%;
+    --popover-foreground: 35 30% 90%;
+
+    --primary: 25 70% 45%;
+    --primary-foreground: 35 30% 95%;
+
+    --secondary: 35 40% 25%;
+    --secondary-foreground: 35 30% 90%;
+
+    --muted: 30 15% 22%;
+    --muted-foreground: 35 20% 60%;
+
+    --accent: 35 80% 55%;
+    --accent-foreground: 30 25% 10%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 30 20% 25%;
+    --input: 30 20% 25%;
+    --ring: 25 70% 45%;
+
+    --radius: 0.75rem;
+
+    /* Game-specific tokens */
+    --game-sky: 250 30% 25%;
+    --game-ground: 30 40% 20%;
+    --game-coffee: 25 70% 45%;
+    --game-bug: 120 40% 35%;
+    --game-energy: 35 90% 55%;
+    --game-danger: 0 70% 55%;
+
+    /* Gradients */
+    --gradient-lofi: linear-gradient(180deg, hsl(260 35% 20%) 0%, hsl(280 25% 15%) 50%, hsl(250 30% 12%) 100%);
+    --gradient-ground: linear-gradient(180deg, hsl(30 35% 22%) 0%, hsl(25 40% 15%) 100%);
+  }
+
+  .dark {
+    --background: 30 25% 12%;
+    --foreground: 35 30% 90%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .font-pixel {
+    font-family: 'Press Start 2P', cursive;
+  }
+}
+
+@layer components {
+  .game-container {
+    background: var(--gradient-lofi);
+  }
+
+  .ground-layer {
+    background: var(--gradient-ground);
+  }
+}
+
+@layer utilities {
+  @keyframes run {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-3px); }
+  }
+
+  @keyframes jump {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-120px); }
+    100% { transform: translateY(0); }
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-8px) rotate(5deg); }
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-2px) rotate(-5deg); }
+    75% { transform: translateX(2px) rotate(5deg); }
+  }
+
+  @keyframes slide-left {
+    from { transform: translateX(100vw); }
+    to { transform: translateX(-100px); }
+  }
+
+  @keyframes fade-up {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-50px) scale(1.2); }
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { filter: drop-shadow(0 0 8px hsl(var(--game-energy))); }
+    50% { filter: drop-shadow(0 0 20px hsl(var(--game-energy))); }
+  }
+
+  @keyframes star-twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  .animate-run {
+    animation: run 0.3s ease-in-out infinite;
+  }
+
+  .animate-jump {
+    animation: jump 0.6s ease-out forwards;
+  }
+
+  .animate-float {
+    animation: float 2s ease-in-out infinite;
+  }
+
+  .animate-wobble {
+    animation: wobble 0.5s ease-in-out infinite;
+  }
+
+  .animate-fade-up {
+    animation: fade-up 1s ease-out forwards;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 1.5s ease-in-out infinite;
+  }
+
+  .animate-star {
+    animation: star-twinkle 2s ease-in-out infinite;
+  }
+}
